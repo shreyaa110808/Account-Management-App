@@ -1,24 +1,44 @@
-import logo from './logo.svg';
-import './App.css';
+import React, { useContext } from "react";
+import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
+import { Navigate } from "react-router-dom";
+
+import Login from "./components/auth/Login";
+import Register from "./components/auth/Register";
+import Account from "./components/account/Account";
+import Navbar from "./components/layout/Navbar";
+import DashboardLayout from "./components/layout/DashboardLayout";
+import PrivateRoute from "./routes/PrivateRoute";
+import { AuthContext } from "./context/AuthContext";
 
 function App() {
+
+  const { user } = useContext(AuthContext);
+
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.js</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <Navbar />
+      <Routes>
+
+        <Route path="/" element={<Login />} />
+        <Route path="/register" element={<Register />} />
+
+        <Route
+          path="/account"
+          element={
+            <PrivateRoute user={user}>
+              <DashboardLayout>
+                <Account />
+              </DashboardLayout>
+            </PrivateRoute>
+
+          }
+        />
+
+        {/* Default route */}
+        <Route path="*" element={<Login />} />
+
+      </Routes>
+    </Router>
   );
 }
 

@@ -1,70 +1,145 @@
-# Getting Started with Create React App
+# Account Management App
 
-This project was bootstrapped with [Create React App](https://github.com/facebook/create-react-app).
+A modern, responsive account management application built with React and Bootstrap. Features user authentication, profile management, and a professional dashboard interface.
+
+## Features
+
+✅ **User Authentication**
+- Login with email and password validation
+- User registration with strong password requirements
+- Auto-redirect for logged-in users
+- Secure logout functionality
+
+✅ **Profile Management**
+- View and edit user profile
+- Update name and email
+- Profile avatar display
+- Real-time success notifications
+
+✅ **Professional Dashboard**
+- Clean, modern UI with Bootstrap 5
+- Responsive design (mobile, tablet, desktop)
+- Stats overview (Jobs, Applications, Active Jobs)
+- Quick action buttons
+- Recent activity feed
+
+✅ **Security**
+- LocalStorage-based authentication
+- Protected routes with PrivateRoute component
+- Password validation (8+ chars, uppercase, lowercase, number, symbol)
+- Email format validation
+
+## Tech Stack
+
+- **React** 19.2.4
+- **React Router DOM** 7.13.0
+- **Bootstrap** 5.3.8
+- **LocalStorage** for data persistence
+
+## Installation
+
+1. Clone the repository:
+```bash
+git clone <repository-url>
+cd account-manager
+```
+
+2. Install dependencies:
+```bash
+npm install
+```
+
+3. Start the development server:
+```bash
+npm start
+```
+
+4. Open [http://localhost:3000](http://localhost:3000) in your browser
 
 ## Available Scripts
 
-In the project directory, you can run:
+- `npm start` - Runs the app in development mode
+- `npm build` - Builds the app for production
+- `npm test` - Launches the test runner
+- `npm eject` - Ejects from Create React App (one-way operation)
 
-### `npm start`
+## Project Structure
 
-Runs the app in the development mode.\
-Open [http://localhost:3000](http://localhost:3000) to view it in your browser.
+```
+account-manager/
+├── src/
+│   ├── components/
+│   │   ├── account/
+│   │   │   └── Account.js          # Dashboard page
+│   │   ├── auth/
+│   │   │   ├── Login.js            # Login page
+│   │   │   └── Register.js         # Registration page
+│   │   └── layout/
+│   │       ├── Navbar.js           # Navigation bar
+│   │       └── DashboardLayout.js  # Dashboard wrapper
+│   ├── context/
+│   │   └── AuthContext.js          # Authentication context
+│   ├── routes/
+│   │   └── PrivateRoute.js         # Protected route component
+│   ├── App.js                      # Main app component
+│   └── index.js                    # Entry point
+├── public/
+└── package.json
+```
 
-The page will reload when you make changes.\
-You may also see any lint errors in the console.
+## Usage
 
-### `npm test`
+### Register a New Account
+1. Navigate to the Register page
+2. Fill in your full name, email, and password
+3. Password must meet requirements:
+   - At least 8 characters
+   - Contains uppercase and lowercase letters
+   - Contains at least one number
+   - Contains at least one special character (@$!%*?&)
+4. Click "Register"
 
-Launches the test runner in the interactive watch mode.\
-See the section about [running tests](https://facebook.github.io/create-react-app/docs/running-tests) for more information.
+### Login
+1. Enter your registered email and password
+2. Click "Login"
+3. You'll be redirected to your dashboard
 
-### `npm run build`
+### Update Profile
+1. On the dashboard, click "Edit Profile"
+2. Update your name
+3. Click "Save"
 
-Builds the app for production to the `build` folder.\
-It correctly bundles React in production mode and optimizes the build for the best performance.
+### Logout
+- Click the "Logout" button in the header or navbar
 
-The build is minified and the filenames include the hashes.\
-Your app is ready to be deployed!
+## Responsive Design
 
-See the section about [deployment](https://facebook.github.io/create-react-app/docs/deployment) for more information.
+The app is fully responsive and works seamlessly on:
+- 📱 Mobile devices (320px+)
+- 📱 Tablets (768px+)
+- 💻 Desktops (1024px+)
 
-### `npm run eject`
+## Browser Support
 
-**Note: this is a one-way operation. Once you `eject`, you can't go back!**
+- Chrome (latest)
+- Firefox (latest)
+- Safari (latest)
+- Edge (latest)
 
-If you aren't satisfied with the build tool and configuration choices, you can `eject` at any time. This command will remove the single build dependency from your project.
+## Future Enhancements
 
-Instead, it will copy all the configuration files and the transitive dependencies (webpack, Babel, ESLint, etc) right into your project so you have full control over them. All of the commands except `eject` will still work, but they will point to the copied scripts so you can tweak them. At this point you're on your own.
+- Backend API integration
+- Database storage (MongoDB/PostgreSQL)
+- JWT authentication
+- Password reset functionality
+- Email verification
+- Profile picture upload
+- Dark mode toggle
 
-You don't have to ever use `eject`. The curated feature set is suitable for small and middle deployments, and you shouldn't feel obligated to use this feature. However we understand that this tool wouldn't be useful if you couldn't customize it when you are ready for it.
+## License
 
-## Learn More
+This project is open source and available under the MIT License.
 
-You can learn more in the [Create React App documentation](https://facebook.github.io/create-react-app/docs/getting-started).
+## Author
 
-To learn React, check out the [React documentation](https://reactjs.org/).
-
-### Code Splitting
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/code-splitting](https://facebook.github.io/create-react-app/docs/code-splitting)
-
-### Analyzing the Bundle Size
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size](https://facebook.github.io/create-react-app/docs/analyzing-the-bundle-size)
-
-### Making a Progressive Web App
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app](https://facebook.github.io/create-react-app/docs/making-a-progressive-web-app)
-
-### Advanced Configuration
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/advanced-configuration](https://facebook.github.io/create-react-app/docs/advanced-configuration)
-
-### Deployment
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/deployment](https://facebook.github.io/create-react-app/docs/deployment)
-
-### `npm run build` fails to minify
-
-This section has moved here: [https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify](https://facebook.github.io/create-react-app/docs/troubleshooting#npm-run-build-fails-to-minify)
+Created as a portfolio project to demonstrate React development skills.
